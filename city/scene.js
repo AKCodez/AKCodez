@@ -411,13 +411,28 @@ portalMat.side = THREE.DoubleSide; portal.position.set(hole.ox, hole.oy, SIGN_Z 
 // ---------- sky
 const sky = new THREE.Mesh(new THREE.SphereGeometry(4000, 48, 32), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false,
   vertexShader: `varying vec3 vD; void main(){ vD=position; vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.); gl_Position=p.xyww; }`,
-  fragmentShader: `varying vec3 vD; float sq(float x){ return x*x; } float h3(vec3 p){ return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453); }
+  fragmentShader: `varying vec3 vD; float sq(float x){ return x*x; }
     void main(){ vec3 d=normalize(vD); float e=d.y;
       vec3 c=mix(vec3(.017,.042,.036),vec3(.0024,.0075,.0115),smoothstep(-.02,.13,e)); c=mix(c,vec3(.0012,.003,.006),smoothstep(.15,.7,e));
       c+=vec3(.060,.034,.014)*exp(-sq((e-.01)/.04))*.5;
-      vec3 q=d*260.; vec3 i=floor(q); float s=h3(i); float r=length(fract(q)-.5); c+=step(.9965,s)*smoothstep(.34,.0,r)*vec3(.55,.75,.8)*smoothstep(.03,.14,e)*.9;
       gl_FragColor=vec4(c,1.); }` }));
 sky.renderOrder = -10; sky.frustumCulled = false; scene.add(sky);
+
+// One star per person who starred the repo. Star n keeps its place for good, and the newest hangs in green left of the sign.
+const starCount = city.stars || 0;
+if (starCount) {
+  const pos = [], tint = [], big = Math.max(3.4, 8 - Math.log10(starCount) * 1.3);
+  for (let i = 0; i < starCount; i++) {
+    const fresh = i === starCount - 1, az = fresh ? -23.5 : ((i * .7548777 + .31) % 1 - .5) * 112, el = fresh ? 7 : 5.6 + 34 * ((i * .5698403 + .17) % 1) ** 2.1;
+    const a = az * Math.PI / 180, e = el * Math.PI / 180; pos.push(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e));
+    const b = .55 + .45 * ((i * .3819660) % 1); tint.push(...(fresh ? [.05, 2.1, .85] : [.95 * b, 1.1 * b, 1.15 * b]), fresh ? big * 2.5 : big * (.7 + .5 * b));
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('tint', new THREE.Float32BufferAttribute(tint, 4));
+  const stars = new THREE.Points(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { px: dotMat.uniforms.px, t: U.t },
+    vertexShader: `attribute vec4 tint; varying vec3 vT; uniform float px; uniform float t; void main(){ float k=float(gl_VertexID); float w=6.2831853/${T.toFixed(1)}; vT=tint.rgb*(.8+.2*sin(t*w*(3.+mod(k,4.))+k*2.4)); vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position*1000.,1.); gl_Position=p.xyww; gl_PointSize=tint.a*max(px/320.,.6)*3.3; }`,
+    fragmentShader: `varying vec3 vT; void main(){ vec2 q=abs(gl_PointCoord-.5)*2.; float d=length(q); float a=exp(-d*d*60.)*2.2+exp(-d*d*9.)*.16+exp(-min(q.x,q.y)*34.-max(q.x,q.y)*5.)*.9; gl_FragColor=vec4(vT*a*(1.-smoothstep(.75,1.,d)),1.); }` }));
+  stars.renderOrder = -9; stars.frustumCulled = false; scene.add(stars);
+}
 
 const beams = [];
 for (const [x, a, k] of [[-330, .30, 1], [-250, -.34, 2], [330, -.28, 1], [262, .36, 2]]) {
@@ -534,4 +549,4 @@ export function renderFrame(t, sub = 8, shutter = .32 / 24) {
   renderer.setRenderTarget(null);
   composer.render();
 }
-export const facts = { windows, buildings: city.days.filter((d) => d.count).length, hole: [hole.w, hole.h, hole.cx, hole.cy].map((n) => +n.toFixed(1)) };
+export const facts = { windows, stars: starCount, buildings: city.days.filter((d) => d.count).length, hole: [hole.w, hole.h, hole.cx, hole.cy].map((n) => +n.toFixed(1)) };

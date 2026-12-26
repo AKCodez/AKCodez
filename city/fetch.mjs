@@ -39,6 +39,10 @@ const exits = await Promise.all(cfg.exits.map(async (e) => {
 }));
 exits.sort((a, b) => b.stars - a.stars);
 
+// the profile repo's own stars become the sky
+const home = process.env.CITY_CONFIG ? `${user}/${user}` : process.env.GITHUB_REPOSITORY || `${user}/${user}`;
+const stars = await get(`https://api.github.com/repos/${home}`, auth).then((r) => r.json()).then((r) => r.stargazers_count, () => 0);
+
 const text = (s) => s.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&apos;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
 let guides = [], guideCount = 0;
 if (cfg.rss) {
@@ -57,6 +61,6 @@ const best = days.reduce((a, b) => (b.count > a.count ? b : a));
 await mkdir(new URL('data/', root), { recursive: true });
 await writeFile(process.env.CITY_DATA || new URL('data/city.json', root), JSON.stringify({
   username: user, sign: cfg.sign, site: cfg.site, generated: new Date().toISOString().slice(0, 10),
-  total, best, guideCount, guides, exits, days,
+  total, best, stars, guideCount, guides, exits, days,
 }, null, 1) + '\n');
-console.log(`${user}: ${total} contributions, ${days.length} days, best ${best.date} (${best.count}), ${exits.length} exits, ${guideCount} guides`);
+console.log(`${user}: ${total} contributions, ${days.length} days, best ${best.date} (${best.count}), ${stars} stars, ${exits.length} exits, ${guideCount} guides`);

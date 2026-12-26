@@ -45,8 +45,10 @@ ${city.exits.map((e, i) => `<a href="${attr(e.url)}"><img src="${art(`exit-${i +
 <a href="${attr(site)}"><img src="${art('site.svg')}" width="100%" alt="${attr(`${city.site}, ${city.guideCount} free guides, next exit`)}"></a>
 </p>` : '',
   guides: city.guides.map((g) => `- [${md(g.title)}](${tag(g.url)})`).join('\n'),
-  total, best_count: best, best_date: day, frames: String(16 * 24),
+  total, stars: (city.stars || 0).toLocaleString('en-US'), best_count: best, best_date: day, frames: String(16 * 24),
 };
 const out = (await read('README.template.md')).replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!(k in parts)) throw new Error(`unknown placeholder ${k}`); return parts[k]; });
+// past 500 KB GitHub cuts a README short
+if (Buffer.byteLength(out) > 500_000) throw new Error(`README.md is ${Buffer.byteLength(out)} bytes, GitHub shows the first 500 KB`);
 await writeFile(new URL('README.md', root), out);
 console.log(`README.md ${(out.length / 1024).toFixed(0)} KB`);
