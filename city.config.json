@@ -1,0 +1,16 @@
+{
+  "username": "AKCodez",
+  "sign": "ARIACODEZ",
+  "site": "ariacodez.ai",
+  "rss": "https://ariacodez.ai/rss.xml",
+  "exits": [
+    { "repo": "hackingtool-plugin", "sign": "Hack your own stuff", "sub": "183 security tools, run by Claude" },
+    { "repo": "higgsfield-claude-skills", "sign": "Make AI video ads", "sub": "19 Claude Code skills" },
+    { "repo": "seo-god", "sign": "Let Claude run your SEO", "sub": "It goes again every morning" },
+    { "repo": "identity-eraser", "sign": "Get off people-search sites", "sub": "Opt-outs in your own browser" },
+    { "repo": "promo-video-skill", "sign": "Turn a repo into a promo", "sub": "Landscape, portrait, voiceover" },
+    { "repo": "claude-code-secrets", "sign": "Read Claude Code's secrets", "sub": "There's a pet in there" },
+    { "repo": "make-your-own-jarvis", "sign": "Talk to JARVIS", "sub": "Free, and no coding" },
+    { "repo": "xray-vision-touchdesigner", "sign": "X-ray your own hands", "sub": "Live, from a webcam" }
+  ]
+}

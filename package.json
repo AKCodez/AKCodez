@@ -1,0 +1,17 @@
+{
+  "name": "github-city",
+  "private": true,
+  "type": "module",
+  "description": "Your GitHub calendar as a city you can drive through.",
+  "scripts": {
+    "fetch": "node city/fetch.mjs",
+    "render": "node city/render.mjs",
+    "art": "node city/signs.mjs && node city/stl.mjs",
+    "readme": "node city/readme.mjs",
+    "verify": "node city/verify.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.50.0",
+    "three": "0.180.0"
+  }
+}
