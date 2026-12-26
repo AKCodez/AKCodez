@@ -1,24 +1,77 @@
-name: Update profile art
+name: Build the city
 "on":
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch: {}
   push:
     branches: [main]
+    paths: ["city/**", "city.config.json", "README.template.md", "package*.json", ".github/workflows/update-profile-art.yml"]
 permissions:
   contents: write
+concurrency:
+  group: city
+  cancel-in-progress: true
 jobs:
-  heatmap:
+  data:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - run: pip install -r scripts/requirements.txt
-      - run: python scripts/fetch_contributions.py
-      - run: python scripts/render_heatmap_svg.py
-      - uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "chore: refresh contribution graph [skip ci]"
-          file_pattern: "data/contributions.json contrib-heatmap.svg"
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: node city/fetch.mjs
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+      - run: node city/signs.mjs && node city/stl.mjs
+      - uses: actions/upload-artifact@v4
+        with: { name: data, path: "data/city.json\nout/art\nout/embed.stl", retention-days: 1 }
+
+  film:
+    needs: data
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      matrix: { shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { name: data }
+      - run: npx playwright install --with-deps chromium
+      - run: node city/render.mjs --shard ${{ matrix.shard }}/16 --sub 6
+      - uses: actions/upload-artifact@v4
+        with: { name: "frames-${{ matrix.shard }}", path: out/frames, retention-days: 1, compression-level: 0 }
+
+  publish:
+    needs: film
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with: { name: data }
+      - uses: actions/download-artifact@v4
+        with: { pattern: frames-*, path: out/frames, merge-multiple: true }
+      - run: bash city/encode.sh
+      - name: Publish the art on its own one-commit branch
+        id: art
+        run: |
+          cd out/art
+          git init -q -b art
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "the city on $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" art
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - run: node city/readme.mjs ${{ steps.art.outputs.sha }}
+      - name: Load every image through GitHub before anyone else does
+        run: node city/verify.mjs
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md data/city.json
+          git diff --cached --quiet || git commit -qm "the city on $(date -u +%F) [skip ci]"
+          git pull -q --rebase && git push -q
