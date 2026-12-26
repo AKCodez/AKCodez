@@ -3,12 +3,12 @@
  "sign": "ARIACODEZ",
  "site": "ariacodez.ai",
  "generated": "2026-12-26",
- "total": 9234,
+ "total": 10075,
  "best": {
-  "date": "2026-12-04",
+  "date": "2026-12-25",
   "weekday": 5,
-  "week": 49,
-  "count": 626
+  "week": 52,
+  "count": 1025
  },
  "stars": 36,
  "guideCount": 213,
@@ -52,7 +52,7 @@
    "sign": "Make AI video ads",
    "sub": "19 Claude Code skills",
    "url": "https://github.com/AKCodez/higgsfield-claude-skills",
-   "stars": 541
+   "stars": 543
   },
   {
    "repo": "seo-god",
@@ -2316,13 +2316,13 @@
    "date": "2026-12-25",
    "weekday": 5,
    "week": 52,
-   "count": 251
+   "count": 1025
   },
   {
    "date": "2026-12-26",
    "weekday": 6,
    "week": 52,
-   "count": 0
+   "count": 67
   }
  ]
 }
