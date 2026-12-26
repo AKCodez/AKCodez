@@ -1,0 +1,52 @@
+// The same city as a solid model. out/art/city.stl is the full file, out/embed.stl is what the README embeds.
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { ShapeUtils } from 'three';
+import { TTFLoader } from 'three/addons/loaders/TTFLoader.js';
+import { Font } from 'three/addons/loaders/FontLoader.js';
+
+const root = new URL('../', import.meta.url);
+const city = JSON.parse(await readFile(process.env.CITY_DATA || new URL('data/city.json', root)));
+const tris = [], full = [];
+const n0 = (v) => Number(v.toFixed(1));
+const face = (list, n, a, b, c) => list.push([n, a, b, c]);
+function box(x0, y0, z0, x1, y1, z1) {
+  const quad = (n, a, b, c, d, bottom) => { for (const l of bottom ? [full] : [tris, full]) { face(l, n, a, b, c); face(l, n, a, c, d); } };
+  quad('0 0 1', [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]);
+  quad('0 -1 0', [x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]);
+  quad('0 1 0', [x1, y1, z0], [x0, y1, z0], [x0, y1, z1], [x1, y1, z1]);
+  quad('1 0 0', [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]);
+  quad('-1 0 0', [x0, y1, z0], [x0, y0, z0], [x0, y0, z1], [x0, y1, z1]);
+  quad('0 0 -1', [x0, y1, z0], [x1, y1, z0], [x1, y0, z0], [x0, y0, z0], true);
+}
+const PX = 5, PY = 7, weeks = Math.max(...city.days.map((d) => d.week)) + 1, long = weeks * PX;
+box(-6, -6, 0, long + 5, 7 * PY + 24, 3);
+for (const d of city.days) if (d.count) {
+  const x = d.week * PX, y = (6 - d.weekday) * PY + (d.weekday < 3 ? 6 : 0), h = Math.round(3 + 2 + 2.3 * Math.sqrt(d.count));
+  box(x, y, 3, x + 4, y + 5, h);
+}
+// the sign stands along the back
+const buf = await readFile(new URL('fonts/overpass-900.ttf', import.meta.url));
+const font = new Font(new TTFLoader().parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength)));
+const shapes = font.generateShapes(city.sign, 100);
+let lo = Infinity, hi = -Infinity; for (const s of shapes) for (const p of s.getPoints(2)) { lo = Math.min(lo, p.x); hi = Math.max(hi, p.x); }
+const k = Math.min(.62, (long - 6) / (hi - lo)), left = long / 2 - (hi + lo) * k / 2, yF = 7 * PY + 14, yB = yF + 5;
+for (const s of shapes) {
+  const e = s.extractPoints(2); let pts = e.shape, holes = e.holes;
+  if (ShapeUtils.isClockWise(pts)) pts = pts.reverse(); holes = holes.map((h) => (ShapeUtils.isClockWise(h) ? h : h.reverse()));
+  const dedupe = (l) => { l = l.filter((p, i) => i === 0 || p.distanceTo(l[i - 1]) > .01); if (l[0].distanceTo(l.at(-1)) < .01) l.pop(); return l; };
+  pts = dedupe(pts); holes = holes.map(dedupe);
+  const all = [...pts, ...holes.flat()], at = (p, y) => [n0(left + p.x * k), y, n0(2.6 + p.y * k)];
+  for (const [a, b, c] of ShapeUtils.triangulateShape(pts, holes)) for (const l of [tris, full]) { face(l, '0 -1 0', at(all[a], yF), at(all[b], yF), at(all[c], yF)); face(l, '0 1 0', at(all[c], yB), at(all[b], yB), at(all[a], yB)); }
+  for (const ring of [pts, ...holes]) ring.forEach((p, i) => {
+    const q = ring[(i + 1) % ring.length], dx = q.x - p.x, dz = q.y - p.y, L = Math.hypot(dx, dz), n = `${n0(dz / L)} 0 ${n0(-dx / L)}`;
+    for (const l of [tris, full]) { face(l, n, at(p, yF), at(p, yB), at(q, yB)); face(l, n, at(p, yF), at(q, yB), at(q, yF)); }
+  });
+}
+const text = (list) => `solid city\n${list.map(([n, ...v]) => `facet normal ${n}\nouter loop\n${v.map((p) => `vertex ${p.join(' ')}`).join('\n')}\nendloop\nendfacet`).join('\n')}\nendsolid city\n`;
+await mkdir(new URL('out/art/', root), { recursive: true });
+await writeFile(new URL('out/art/city.stl', root), text(full));
+await writeFile(new URL('out/embed.stl', root), text(tris));
+// every edge of the full model must be shared by exactly two triangles, in opposite directions, or it is not a solid
+const edges = new Map(); for (const [, ...v] of full) for (let i = 0; i < 3; i++) { const a = v[i].join(), b = v[(i + 1) % 3].join(); edges.set(a + '>' + b, (edges.get(a + '>' + b) || 0) + 1); }
+let open = 0; for (const [e, c] of edges) { const [a, b] = e.split('>'); if ((edges.get(b + '>' + a) || 0) !== c) open++; }
+console.log(`embed ${tris.length} triangles, ${(text(tris).length / 1024).toFixed(0)} KB; full ${full.length} triangles; open edges ${open}`);
