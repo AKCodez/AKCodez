@@ -18,23 +18,31 @@ function box(x0, y0, z0, x1, y1, z1) {
   quad('-1 0 0', [x0, y1, z0], [x0, y0, z0], [x0, y0, z1], [x0, y1, z1]);
   quad('0 0 -1', [x0, y1, z0], [x1, y1, z0], [x1, y0, z0], [x0, y0, z0], true);
 }
-const PX = 5, PY = 7, weeks = Math.max(...city.days.map((d) => d.week)) + 1, long = weeks * PX;
-box(-6, -6, 0, long + 5, 7 * PY + 24, 3);
+// the year is folded into two blocks with an avenue between them, newest at the back
+const PX = 6, PY = 7, weeks = Math.max(...city.days.map((d) => d.week)) + 1, half = Math.ceil(weeks / 2), long = half * PX - 1, BLOCK = 7 * PY + 4 + 11;
+box(-6, -20, 0, long + 6, BLOCK * 2 - 5, 3);
 for (const d of city.days) if (d.count) {
-  const x = d.week * PX, y = (6 - d.weekday) * PY + (d.weekday < 3 ? 6 : 0), h = Math.round(3 + 2 + 2.3 * Math.sqrt(d.count));
-  box(x, y, 3, x + 4, y + 5, h);
+  const x = (d.week % half) * PX, y = Math.floor(d.week / half) * BLOCK + (6 - d.weekday) * PY + (d.weekday < 3 ? 4 : 0), h = Math.round(3 + 3 + 3.3 * Math.sqrt(d.count));
+  box(x, y, 3, x + 5, y + 5, h);
 }
-// the sign stands along the back
+// the sign stands out front
 const buf = await readFile(new URL('fonts/overpass-900.ttf', import.meta.url));
 const font = new Font(new TTFLoader().parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength)));
 const shapes = font.generateShapes(city.sign, 100);
 let lo = Infinity, hi = -Infinity; for (const s of shapes) for (const p of s.getPoints(2)) { lo = Math.min(lo, p.x); hi = Math.max(hi, p.x); }
-const k = Math.min(.62, (long - 6) / (hi - lo)), left = long / 2 - (hi + lo) * k / 2, yF = 7 * PY + 14, yB = yF + 5;
+const k = Math.min(.42, (long - 4) / (hi - lo)), left = long / 2 - (hi + lo) * k / 2, yF = -15, yB = yF + 5;
+// curves carry far more points than a print this size can show
+function thin(l, tol) {
+  const off = (p, a, b) => { const L = a.distanceTo(b); return L < 1e-6 ? p.distanceTo(a) : Math.abs((b.x - a.x) * (a.y - p.y) - (a.x - p.x) * (b.y - a.y)) / L; };
+  const run = (a, b) => { let m = 0, at = 0; for (let i = a + 1; i < b; i++) { const d = off(l[i], l[a], l[b]); if (d > m) { m = d; at = i; } } return m > tol ? [...run(a, at), ...run(at, b)] : [l[a]]; };
+  let far = 0; l.forEach((p, i) => { if (p.distanceTo(l[0]) > l[far].distanceTo(l[0])) far = i; });
+  l = [...l, l[0]]; return [...run(0, far), ...run(far, l.length - 1)];
+}
 for (const s of shapes) {
   const e = s.extractPoints(2); let pts = e.shape, holes = e.holes;
   if (ShapeUtils.isClockWise(pts)) pts = pts.reverse(); holes = holes.map((h) => (ShapeUtils.isClockWise(h) ? h : h.reverse()));
   const dedupe = (l) => { l = l.filter((p, i) => i === 0 || p.distanceTo(l[i - 1]) > .01); if (l[0].distanceTo(l.at(-1)) < .01) l.pop(); return l; };
-  pts = dedupe(pts); holes = holes.map(dedupe);
+  pts = thin(dedupe(pts), .14 / k); holes = holes.map((h) => thin(dedupe(h), .14 / k));
   const all = [...pts, ...holes.flat()], at = (p, y) => [n0(left + p.x * k), y, n0(2.6 + p.y * k)];
   for (const [a, b, c] of ShapeUtils.triangulateShape(pts, holes)) for (const l of [tris, full]) { face(l, '0 -1 0', at(all[a], yF), at(all[b], yF), at(all[c], yF)); face(l, '0 1 0', at(all[c], yB), at(all[b], yB), at(all[a], yB)); }
   for (const ring of [pts, ...holes]) ring.forEach((p, i) => {

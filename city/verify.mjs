@@ -9,7 +9,7 @@ const r = await fetch('https://api.github.com/markdown', { method: 'POST', heade
 if (!r.ok) throw new Error(`markdown API: HTTP ${r.status}`);
 const html = (await r.text()).replace(/&amp;/g, '&');
 const wanted = (text.match(/<(img|source)\b/g) || []).length;
-const seen = [...html.matchAll(/<(?:img|source)\b[^>]*?\b(?:src|srcset)="([^"]+)"[^>]*?(?:data-canonical-src="([^"]+)")?[^>]*>/g)].map((m) => ({ url: m[1], name: (m[2] || m[1]).split('/').pop() }));
+const seen = [...html.matchAll(/<(?:img|source)\b[^>]*?\b(?:src|srcset)="([^"]+)"[^>]*?(?:data-canonical-src="([^"]+)")?[^>]*>/g)].map((m) => ({ url: m[1], name: decodeURI((m[2] || Buffer.from(m[1].split('/').pop(), 'hex').toString()).split('/').pop()) }));
 if (seen.length !== wanted) throw new Error(`GitHub kept ${seen.length} of ${wanted} images`);
 async function load({ url, name }) {
   let why;
