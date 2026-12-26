@@ -20,17 +20,18 @@ function box(x0, y0, z0, x1, y1, z1) {
 }
 // the year is folded into two blocks with an avenue between them, newest at the back
 const PX = 6, PY = 7, weeks = Math.max(...city.days.map((d) => d.week)) + 1, half = Math.ceil(weeks / 2), long = half * PX - 1, BLOCK = 7 * PY + 4 + 11;
-box(-6, -20, 0, long + 6, BLOCK * 2 - 5, 3);
 for (const d of city.days) if (d.count) {
   const x = (d.week % half) * PX, y = Math.floor(d.week / half) * BLOCK + (6 - d.weekday) * PY + (d.weekday < 3 ? 4 : 0), h = Math.round(3 + 3 + 3.3 * Math.sqrt(d.count));
   box(x, y, 3, x + 5, y + 5, h);
 }
-// the sign stands out front
+// the name lies flat out front, because GitHub's viewer opens looking down.
+// In the embedded copy the letter tops carry a front-facing normal, so the viewer shades them dark against the base
 const buf = await readFile(new URL('fonts/overpass-900.ttf', import.meta.url));
 const font = new Font(new TTFLoader().parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength)));
 const shapes = font.generateShapes(city.sign, 100);
 let lo = Infinity, hi = -Infinity; for (const s of shapes) for (const p of s.getPoints(2)) { lo = Math.min(lo, p.x); hi = Math.max(hi, p.x); }
-const k = Math.min(.42, (long - 4) / (hi - lo)), left = long / 2 - (hi + lo) * k / 2, yF = -15, yB = yF + 5;
+const k = Math.min(.42, (long - 4) / (hi - lo)), left = long / 2 - (hi + lo) * k / 2, cap = 72 * k, yF = Math.round(-cap - 7), z0 = 2.6, z1 = 8;
+box(-6, yF - 7, 0, long + 6, BLOCK * 2 - 5, 3);
 // curves carry far more points than a print this size can show
 function thin(l, tol) {
   const off = (p, a, b) => { const L = a.distanceTo(b); return L < 1e-6 ? p.distanceTo(a) : Math.abs((b.x - a.x) * (a.y - p.y) - (a.x - p.x) * (b.y - a.y)) / L; };
@@ -43,11 +44,11 @@ for (const s of shapes) {
   if (ShapeUtils.isClockWise(pts)) pts = pts.reverse(); holes = holes.map((h) => (ShapeUtils.isClockWise(h) ? h : h.reverse()));
   const dedupe = (l) => { l = l.filter((p, i) => i === 0 || p.distanceTo(l[i - 1]) > .01); if (l[0].distanceTo(l.at(-1)) < .01) l.pop(); return l; };
   pts = thin(dedupe(pts), .14 / k); holes = holes.map((h) => thin(dedupe(h), .14 / k));
-  const all = [...pts, ...holes.flat()], at = (p, y) => [n0(left + p.x * k), y, n0(2.6 + p.y * k)];
-  for (const [a, b, c] of ShapeUtils.triangulateShape(pts, holes)) for (const l of [tris, full]) { face(l, '0 -1 0', at(all[a], yF), at(all[b], yF), at(all[c], yF)); face(l, '0 1 0', at(all[c], yB), at(all[b], yB), at(all[a], yB)); }
+  const all = [...pts, ...holes.flat()], at = (p, z) => [n0(left + p.x * k), n0(yF + p.y * k), z];
+  for (const [a, b, c] of ShapeUtils.triangulateShape(pts, holes)) for (const l of [tris, full]) { face(l, l === full ? '0 0 1' : '0 -1 0', at(all[a], z1), at(all[b], z1), at(all[c], z1)); if (l === full) face(l, '0 0 -1', at(all[c], z0), at(all[b], z0), at(all[a], z0)); }
   for (const ring of [pts, ...holes]) ring.forEach((p, i) => {
-    const q = ring[(i + 1) % ring.length], dx = q.x - p.x, dz = q.y - p.y, L = Math.hypot(dx, dz), n = `${n0(dz / L)} 0 ${n0(-dx / L)}`;
-    for (const l of [tris, full]) { face(l, n, at(p, yF), at(p, yB), at(q, yB)); face(l, n, at(p, yF), at(q, yB), at(q, yF)); }
+    const q = ring[(i + 1) % ring.length], dx = q.x - p.x, dz = q.y - p.y, L = Math.hypot(dx, dz), n = `${n0(dz / L)} ${n0(-dx / L)} 0`;
+    for (const l of [tris, full]) { face(l, n, at(p, z0), at(q, z0), at(q, z1)); face(l, n, at(p, z0), at(q, z1), at(p, z1)); }
   });
 }
 const text = (list) => `solid city\n${list.map(([n, ...v]) => `facet normal ${n}\nouter loop\n${v.map((p) => `vertex ${p.join(' ')}`).join('\n')}\nendloop\nendfacet`).join('\n')}\nendsolid city\n`;
