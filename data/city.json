@@ -2,41 +2,41 @@
  "username": "AKCodez",
  "sign": "ARIACODEZ",
  "site": "ariacodez.ai",
- "generated": "2026-12-27",
- "total": 10320,
+ "generated": "2026-12-28",
+ "total": 10342,
  "best": {
   "date": "2026-12-25",
   "weekday": 5,
   "week": 51,
-  "count": 1076
+  "count": 1077
  },
  "stars": 36,
- "guideCount": 214,
+ "guideCount": 218,
  "guides": [
+  {
+   "title": "Turn Telegram Into a Drive on Your Windows PC (Full Setup, Free)",
+   "url": "https://ariacodez.ai/resources/telegram-drive-on-windows",
+   "date": "2026-12-26T20:56:42.000Z"
+  },
+  {
+   "title": "AI-Proof Your Family: The Full Security Guide (Grandma, Uncle and Expert Tier)",
+   "url": "https://ariacodez.ai/resources/ai-proof-your-family",
+   "date": "2026-12-26T20:52:46.000Z"
+  },
+  {
+   "title": "WinRust Setup Guide: The Windows Taskbar and File Explorer, Rebuilt in Rust",
+   "url": "https://ariacodez.ai/resources/winrust-windows-taskbar-file-explorer",
+   "date": "2026-12-26T18:20:50.000Z"
+  },
+  {
+   "title": "AirDrop on Windows: The Full Setup Guide (Free, No App on Your iPhone)",
+   "url": "https://ariacodez.ai/resources/airdrop-on-windows",
+   "date": "2026-12-26T18:20:48.000Z"
+  },
   {
    "title": "You Just Got Hacked: The First 15 Minutes Checklist",
    "url": "https://ariacodez.ai/resources/first-15-minutes-hacked-checklist",
    "date": "2026-12-26T00:38:46.000Z"
-  },
-  {
-   "title": "Get an Email When Somebody Opens Your Fake Passwords File (Free Setup)",
-   "url": "https://ariacodez.ai/resources/passwords-bait-file",
-   "date": "2026-12-25T23:36:21.000Z"
-  },
-  {
-   "title": "Deleted iPhone Photos: Find the Tiny Copies With Claude (One Prompt)",
-   "url": "https://ariacodez.ai/resources/deleted-iphone-photos",
-   "date": "2026-12-25T23:36:14.000Z"
-  },
-  {
-   "title": "The Best Free Burner Emails and Phone Numbers (Plus the 3 Websites From the Video)",
-   "url": "https://ariacodez.ai/resources/free-burner-emails-and-numbers",
-   "date": "2026-12-25T23:22:14.000Z"
-  },
-  {
-   "title": "Make Anime With Claude Opus 5.6 and Higgsfield, Hands Free (My Setup)",
-   "url": "https://ariacodez.ai/resources/anime-claude-higgsfield-skydive",
-   "date": "2026-12-25T19:37:56.000Z"
   }
  ],
  "exits": [
@@ -45,14 +45,14 @@
    "sign": "Hack your own stuff",
    "sub": "183 security tools, run by Claude",
    "url": "https://github.com/AKCodez/hackingtool-plugin",
-   "stars": 1210
+   "stars": 1212
   },
   {
    "repo": "higgsfield-claude-skills",
    "sign": "Make AI video ads",
    "sub": "19 Claude Code skills",
    "url": "https://github.com/AKCodez/higgsfield-claude-skills",
-   "stars": 544
+   "stars": 551
   },
   {
    "repo": "seo-god",
@@ -66,7 +66,7 @@
    "sign": "Get off people-search sites",
    "sub": "Opt-outs in your own browser",
    "url": "https://github.com/AKCodez/identity-eraser",
-   "stars": 136
+   "stars": 140
   },
   {
    "repo": "promo-video-skill",
@@ -87,7 +87,7 @@
    "sign": "Talk to JARVIS",
    "sub": "Free, and no coding",
    "url": "https://github.com/AKCodez/make-your-own-jarvis",
-   "stars": 22
+   "stars": 23
   },
   {
    "repo": "xray-vision-touchdesigner",
@@ -2274,7 +2274,7 @@
    "date": "2026-12-25",
    "weekday": 5,
    "week": 51,
-   "count": 1076
+   "count": 1077
   },
   {
    "date": "2026-12-26",
@@ -2286,7 +2286,13 @@
    "date": "2026-12-27",
    "weekday": 0,
    "week": 52,
-   "count": 4
+   "count": 17
+  },
+  {
+   "date": "2026-12-28",
+   "weekday": 1,
+   "week": 52,
+   "count": 8
   }
  ]
 }
