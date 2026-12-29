@@ -2,17 +2,27 @@
  "username": "AKCodez",
  "sign": "ARIACODEZ",
  "site": "ariacodez.ai",
- "generated": "2026-12-28",
- "total": 10342,
+ "generated": "2026-12-29",
+ "total": 10681,
  "best": {
   "date": "2026-12-25",
   "weekday": 5,
   "week": 51,
   "count": 1077
  },
- "stars": 36,
- "guideCount": 218,
+ "stars": 37,
+ "guideCount": 220,
  "guides": [
+  {
+   "title": "Find Hidden Cameras in Your Hotel or Airbnb: Scan the Wi-Fi With Claude",
+   "url": "https://ariacodez.ai/resources/find-hidden-cameras-hotel-airbnb",
+   "date": "2026-12-27T23:35:17.000Z"
+  },
+  {
+   "title": "Delete Android Bloatware: Remove the Apps Your Phone Won't Let You Delete (Free, No Root)",
+   "url": "https://ariacodez.ai/resources/delete-android-bloatware",
+   "date": "2026-12-27T22:42:15.000Z"
+  },
   {
    "title": "Turn Telegram Into a Drive on Your Windows PC (Full Setup, Free)",
    "url": "https://ariacodez.ai/resources/telegram-drive-on-windows",
@@ -27,16 +37,6 @@
    "title": "WinRust Setup Guide: The Windows Taskbar and File Explorer, Rebuilt in Rust",
    "url": "https://ariacodez.ai/resources/winrust-windows-taskbar-file-explorer",
    "date": "2026-12-26T18:20:50.000Z"
-  },
-  {
-   "title": "AirDrop on Windows: The Full Setup Guide (Free, No App on Your iPhone)",
-   "url": "https://ariacodez.ai/resources/airdrop-on-windows",
-   "date": "2026-12-26T18:20:48.000Z"
-  },
-  {
-   "title": "You Just Got Hacked: The First 15 Minutes Checklist",
-   "url": "https://ariacodez.ai/resources/first-15-minutes-hacked-checklist",
-   "date": "2026-12-26T00:38:46.000Z"
   }
  ],
  "exits": [
@@ -52,35 +52,35 @@
    "sign": "Make AI video ads",
    "sub": "19 Claude Code skills",
    "url": "https://github.com/AKCodez/higgsfield-claude-skills",
-   "stars": 551
-  },
-  {
-   "repo": "seo-god",
-   "sign": "Let Claude run your SEO",
-   "sub": "It goes again every morning",
-   "url": "https://github.com/AKCodez/seo-god",
-   "stars": 140
+   "stars": 552
   },
   {
    "repo": "identity-eraser",
    "sign": "Get off people-search sites",
    "sub": "Opt-outs in your own browser",
    "url": "https://github.com/AKCodez/identity-eraser",
-   "stars": 140
+   "stars": 143
+  },
+  {
+   "repo": "seo-god",
+   "sign": "Let Claude run your SEO",
+   "sub": "It goes again every morning",
+   "url": "https://github.com/AKCodez/seo-god",
+   "stars": 141
   },
   {
    "repo": "promo-video-skill",
    "sign": "Turn a repo into a promo",
    "sub": "Landscape, portrait, voiceover",
    "url": "https://github.com/AKCodez/promo-video-skill",
-   "stars": 89
+   "stars": 91
   },
   {
    "repo": "claude-code-secrets",
    "sign": "Read Claude Code's secrets",
    "sub": "There's a pet in there",
    "url": "https://github.com/AKCodez/claude-code-secrets",
-   "stars": 74
+   "stars": 75
   },
   {
    "repo": "make-your-own-jarvis",
@@ -2292,7 +2292,13 @@
    "date": "2026-12-28",
    "weekday": 1,
    "week": 52,
-   "count": 8
+   "count": 344
+  },
+  {
+   "date": "2026-12-29",
+   "weekday": 2,
+   "week": 52,
+   "count": 3
   }
  ]
 }
