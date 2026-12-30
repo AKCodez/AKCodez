@@ -2,8 +2,8 @@
  "username": "AKCodez",
  "sign": "ARIACODEZ",
  "site": "ariacodez.ai",
- "generated": "2026-12-29",
- "total": 10681,
+ "generated": "2026-12-30",
+ "total": 10719,
  "best": {
   "date": "2026-12-25",
   "weekday": 5,
@@ -11,8 +11,23 @@
   "count": 1077
  },
  "stars": 37,
- "guideCount": 220,
+ "guideCount": 223,
  "guides": [
+  {
+   "title": "Stop Uploading PDFs to Claude. Do This Instead",
+   "url": "https://ariacodez.ai/resources/stop-uploading-pdfs-to-claude",
+   "date": "2026-12-28T23:54:46.000Z"
+  },
+  {
+   "title": "Set Any Song as Your iPhone Ringtone for Free (Every Step Written Out)",
+   "url": "https://ariacodez.ai/resources/any-song-iphone-ringtone",
+   "date": "2026-12-28T21:50:06.000Z"
+  },
+  {
+   "title": "The 3 Things to Give Claude Before You Make a Game",
+   "url": "https://ariacodez.ai/resources/claude-game-skills",
+   "date": "2026-12-28T20:05:15.000Z"
+  },
   {
    "title": "Find Hidden Cameras in Your Hotel or Airbnb: Scan the Wi-Fi With Claude",
    "url": "https://ariacodez.ai/resources/find-hidden-cameras-hotel-airbnb",
@@ -22,21 +37,6 @@
    "title": "Delete Android Bloatware: Remove the Apps Your Phone Won't Let You Delete (Free, No Root)",
    "url": "https://ariacodez.ai/resources/delete-android-bloatware",
    "date": "2026-12-27T22:42:15.000Z"
-  },
-  {
-   "title": "Turn Telegram Into a Drive on Your Windows PC (Full Setup, Free)",
-   "url": "https://ariacodez.ai/resources/telegram-drive-on-windows",
-   "date": "2026-12-26T20:56:42.000Z"
-  },
-  {
-   "title": "AI-Proof Your Family: The Full Security Guide (Grandma, Uncle and Expert Tier)",
-   "url": "https://ariacodez.ai/resources/ai-proof-your-family",
-   "date": "2026-12-26T20:52:46.000Z"
-  },
-  {
-   "title": "WinRust Setup Guide: The Windows Taskbar and File Explorer, Rebuilt in Rust",
-   "url": "https://ariacodez.ai/resources/winrust-windows-taskbar-file-explorer",
-   "date": "2026-12-26T18:20:50.000Z"
   }
  ],
  "exits": [
@@ -45,21 +45,21 @@
    "sign": "Hack your own stuff",
    "sub": "183 security tools, run by Claude",
    "url": "https://github.com/AKCodez/hackingtool-plugin",
-   "stars": 1212
+   "stars": 1214
   },
   {
    "repo": "higgsfield-claude-skills",
    "sign": "Make AI video ads",
    "sub": "19 Claude Code skills",
    "url": "https://github.com/AKCodez/higgsfield-claude-skills",
-   "stars": 552
+   "stars": 554
   },
   {
    "repo": "identity-eraser",
    "sign": "Get off people-search sites",
    "sub": "Opt-outs in your own browser",
    "url": "https://github.com/AKCodez/identity-eraser",
-   "stars": 143
+   "stars": 144
   },
   {
    "repo": "seo-god",
@@ -73,7 +73,7 @@
    "sign": "Turn a repo into a promo",
    "sub": "Landscape, portrait, voiceover",
    "url": "https://github.com/AKCodez/promo-video-skill",
-   "stars": 91
+   "stars": 93
   },
   {
    "repo": "claude-code-secrets",
@@ -94,7 +94,7 @@
    "sign": "X-ray your own hands",
    "sub": "Live, from a webcam",
    "url": "https://github.com/AKCodez/xray-vision-touchdesigner",
-   "stars": 15
+   "stars": 16
   }
  ],
  "days": [
@@ -420,7 +420,7 @@
    "date": "2026-02-19",
    "weekday": 4,
    "week": 7,
-   "count": 3
+   "count": 2
   },
   {
    "date": "2026-02-20",
@@ -588,7 +588,7 @@
    "date": "2026-03-19",
    "weekday": 4,
    "week": 11,
-   "count": 21
+   "count": 20
   },
   {
    "date": "2026-03-20",
@@ -1002,7 +1002,7 @@
    "date": "2026-05-27",
    "weekday": 3,
    "week": 21,
-   "count": 7
+   "count": 5
   },
   {
    "date": "2026-05-28",
@@ -2298,7 +2298,13 @@
    "date": "2026-12-29",
    "weekday": 2,
    "week": 52,
-   "count": 3
+   "count": 38
+  },
+  {
+   "date": "2026-12-30",
+   "weekday": 3,
+   "week": 52,
+   "count": 7
   }
  ]
 }

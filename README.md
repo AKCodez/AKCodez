@@ -6,16 +6,16 @@
 <p align="center">
 <a href="https://ariacodez.ai?utm_source=github&amp;utm_medium=readme">
 <picture>
-<source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/AKCodez/AKCodez@8ce6bce51e1c7128fc80304467eb86386cf1ee2e/poster.jpg">
-<source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/AKCodez/AKCodez@8ce6bce51e1c7128fc80304467eb86386cf1ee2e/city.avif">
-<img src="https://cdn.jsdelivr.net/gh/AKCodez/AKCodez@8ce6bce51e1c7128fc80304467eb86386cf1ee2e/city.webp" width="100%" alt="A night drive down a freeway through a city made from AKCodez's GitHub calendar. Each building is a day, each lit window is one of 10,681 contributions, and a hillside sign spells ARIACODEZ.">
+<source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/AKCodez/AKCodez@734efb19769a236f50b054ad1651034c6c671573/poster.jpg">
+<source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/AKCodez/AKCodez@734efb19769a236f50b054ad1651034c6c671573/city.avif">
+<img src="https://cdn.jsdelivr.net/gh/AKCodez/AKCodez@734efb19769a236f50b054ad1651034c6c671573/city.webp" width="100%" alt="A night drive down a freeway through a city made from AKCodez's GitHub calendar. Each building is a day, each lit window is one of 10,719 contributions, and a hillside sign spells ARIACODEZ.">
 </picture>
 </a>
 </p>
 
 # You're driving through my GitHub.
 
-Every building is one day. Every lit window is one contribution, and there are exactly **10,681** of them. The tower with the number on the roof is December 25, when I made **1,077 in one day**. Heinous.
+Every building is one day. Every lit window is one contribution, and there are exactly **10,719** of them. The tower with the number on the roof is December 25, when I made **1,077 in one day**. Heinous.
 
 Every star in the sky is one person who starred this repo. There are **37** up there right now, and the green one is the newest. Star it, and there's a new one over my city tomorrow morning.
 
@@ -3115,72 +3115,72 @@ endloop
 endfacet
 facet normal 0 0 1
 outer loop
-vertex 42 14 12
-vertex 47 14 12
-vertex 47 19 12
+vertex 42 14 11
+vertex 47 14 11
+vertex 47 19 11
 endloop
 endfacet
 facet normal 0 0 1
 outer loop
-vertex 42 14 12
-vertex 47 19 12
-vertex 42 19 12
+vertex 42 14 11
+vertex 47 19 11
+vertex 42 19 11
 endloop
 endfacet
 facet normal 0 -1 0
 outer loop
 vertex 42 14 3
 vertex 47 14 3
-vertex 47 14 12
+vertex 47 14 11
 endloop
 endfacet
 facet normal 0 -1 0
 outer loop
 vertex 42 14 3
-vertex 47 14 12
-vertex 42 14 12
+vertex 47 14 11
+vertex 42 14 11
 endloop
 endfacet
 facet normal 0 1 0
 outer loop
 vertex 47 19 3
 vertex 42 19 3
-vertex 42 19 12
+vertex 42 19 11
 endloop
 endfacet
 facet normal 0 1 0
 outer loop
 vertex 47 19 3
-vertex 42 19 12
-vertex 47 19 12
+vertex 42 19 11
+vertex 47 19 11
 endloop
 endfacet
 facet normal 1 0 0
 outer loop
 vertex 47 14 3
 vertex 47 19 3
-vertex 47 19 12
+vertex 47 19 11
 endloop
 endfacet
 facet normal 1 0 0
 outer loop
 vertex 47 14 3
-vertex 47 19 12
-vertex 47 14 12
+vertex 47 19 11
+vertex 47 14 11
 endloop
 endfacet
 facet normal -1 0 0
 outer loop
 vertex 42 19 3
 vertex 42 14 3
-vertex 42 14 12
+vertex 42 14 11
 endloop
 endfacet
 facet normal -1 0 0
 outer loop
 vertex 42 19 3
-vertex 42 14 12
-vertex 42 19 12
+vertex 42 14 11
+vertex 42 19 11
 endloop
 endfacet
 facet normal 0 0 1
@@ -9555,72 +9555,72 @@ endloop
 endfacet
 facet normal 0 0 1
 outer loop
-vertex 126 21 15
-vertex 131 21 15
-vertex 131 26 15
+vertex 126 21 13
+vertex 131 21 13
+vertex 131 26 13
 endloop
 endfacet
 facet normal 0 0 1
 outer loop
-vertex 126 21 15
-vertex 131 26 15
-vertex 126 26 15
+vertex 126 21 13
+vertex 131 26 13
+vertex 126 26 13
 endloop
 endfacet
 facet normal 0 -1 0
 outer loop
 vertex 126 21 3
 vertex 131 21 3
-vertex 131 21 15
+vertex 131 21 13
 endloop
 endfacet
 facet normal 0 -1 0
 outer loop
 vertex 126 21 3
-vertex 131 21 15
-vertex 126 21 15
+vertex 131 21 13
+vertex 126 21 13
 endloop
 endfacet
 facet normal 0 1 0
 outer loop
 vertex 131 26 3
 vertex 126 26 3
-vertex 126 26 15
+vertex 126 26 13
 endloop
 endfacet
 facet normal 0 1 0
 outer loop
 vertex 131 26 3
-vertex 126 26 15
-vertex 131 26 15
+vertex 126 26 13
+vertex 131 26 13
 endloop
 endfacet
 facet normal 1 0 0
 outer loop
 vertex 131 21 3
 vertex 131 26 3
-vertex 131 26 15
+vertex 131 26 13
 endloop
 endfacet
 facet normal 1 0 0
 outer loop
 vertex 131 21 3
-vertex 131 26 15
-vertex 131 21 15
+vertex 131 26 13
+vertex 131 21 13
 endloop
 endfacet
 facet normal -1 0 0
 outer loop
 vertex 126 26 3
 vertex 126 21 3
-vertex 126 21 15
+vertex 126 21 13
 endloop
 endfacet
 facet normal -1 0 0
 outer loop
 vertex 126 26 3
-vertex 126 21 15
-vertex 126 26 15
+vertex 126 21 13
+vertex 126 26 13
 endloop
 endfacet
 facet normal 0 0 1
@@ -24045,72 +24045,142 @@ endloop
 endfacet
 facet normal 0 0 1
 outer loop
-vertex 150 96 12
-vertex 155 96 12
-vertex 155 101 12
+vertex 150 96 26
+vertex 155 96 26
+vertex 155 101 26
 endloop
 endfacet
 facet normal 0 0 1
 outer loop
-vertex 150 96 12
-vertex 155 101 12
-vertex 150 101 12
+vertex 150 96 26
+vertex 155 101 26
+vertex 150 101 26
 endloop
 endfacet
 facet normal 0 -1 0
 outer loop
 vertex 150 96 3
 vertex 155 96 3
-vertex 155 96 12
+vertex 155 96 26
 endloop
 endfacet
 facet normal 0 -1 0
 outer loop
 vertex 150 96 3
-vertex 155 96 12
-vertex 150 96 12
+vertex 155 96 26
+vertex 150 96 26
 endloop
 endfacet
 facet normal 0 1 0
 outer loop
 vertex 155 101 3
 vertex 150 101 3
-vertex 150 101 12
+vertex 150 101 26
 endloop
 endfacet
 facet normal 0 1 0
 outer loop
 vertex 155 101 3
-vertex 150 101 12
-vertex 155 101 12
+vertex 150 101 26
+vertex 155 101 26
 endloop
 endfacet
 facet normal 1 0 0
 outer loop
 vertex 155 96 3
 vertex 155 101 3
-vertex 155 101 12
+vertex 155 101 26
 endloop
 endfacet
 facet normal 1 0 0
 outer loop
 vertex 155 96 3
-vertex 155 101 12
-vertex 155 96 12
+vertex 155 101 26
+vertex 155 96 26
 endloop
 endfacet
 facet normal -1 0 0
 outer loop
 vertex 150 101 3
 vertex 150 96 3
-vertex 150 96 12
+vertex 150 96 26
 endloop
 endfacet
 facet normal -1 0 0
 outer loop
 vertex 150 101 3
-vertex 150 96 12
-vertex 150 101 12
+vertex 150 96 26
+vertex 150 101 26
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 150 85 15
+vertex 155 85 15
+vertex 155 90 15
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 150 85 15
+vertex 155 90 15
+vertex 150 90 15
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 150 85 3
+vertex 155 85 3
+vertex 155 85 15
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 150 85 3
+vertex 155 85 15
+vertex 150 85 15
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 155 90 3
+vertex 150 90 3
+vertex 150 90 15
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 155 90 3
+vertex 150 90 15
+vertex 155 90 15
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 155 85 3
+vertex 155 90 3
+vertex 155 90 15
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 155 85 3
+vertex 155 90 15
+vertex 155 85 15
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 150 90 3
+vertex 150 85 3
+vertex 150 85 15
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 150 90 3
+vertex 150 85 15
+vertex 150 90 15
 endloop
 endfacet
 facet normal 0 0 1
@@ -28150,29 +28220,29 @@ It's a solid model, so you can [download it](https://github.com/AKCodez/AKCodez/
 Every billboard in the film is a real repo. Take whatever you want.
 
 <p align="center">
-<a href="https://github.com/AKCodez/hackingtool-plugin"><img src="https://cdn.jsdelivr.net/gh/AKCodez/AKCodez@8ce6bce51e1c7128fc80304467eb86386cf1ee2e/exit-1.svg" width="400" alt="Exit 1: Hack your own stuff. hackingtool-plugin, 1,212 stars"></a>
-<a href="https://github.com/AKCodez/higgsfield-claude-skills"><img src="https://cdn.jsdelivr.net/gh/AKCodez/AKCodez@8ce6bce51e1c7128fc80304467eb86386cf1ee2e/exit-2.svg" width="400" alt="Exit 2: Make AI video ads. higgsfield-claude-skills, 552 stars"></a>
-<a href="https://github.com/AKCodez/identity-eraser"><img src="https://cdn.jsdelivr.net/gh/AKCodez/AKCodez@8ce6bce51e1c7128fc80304467eb86386cf1ee2e/exit-3.svg" width="400" alt="Exit 3: Get off people-search sites. identity-eraser, 143 stars"></a>
-<a href="https://github.com/AKCodez/seo-god"><img src="https://cdn.jsdelivr.net/gh/AKCodez/AKCodez@8ce6bce51e1c7128fc80304467eb86386cf1ee2e/exit-4.svg" width="400" alt="Exit 4: Let Claude run your SEO. seo-god, 141 stars"></a>
-<a href="https://github.com/AKCodez/promo-video-skill"><img src="https://cdn.jsdelivr.net/gh/AKCodez/AKCodez@8ce6bce51e1c7128fc80304467eb86386cf1ee2e/exit-5.svg" width="400" alt="Exit 5: Turn a repo into a promo. promo-video-skill, 91 stars"></a>
-<a href="https://github.com/AKCodez/claude-code-secrets"><img src="https://cdn.jsdelivr.net/gh/AKCodez/AKCodez@8ce6bce51e1c7128fc80304467eb86386cf1ee2e/exit-6.svg" width="400" alt="Exit 6: Read Claude Code's secrets. claude-code-secrets, 75 stars"></a>
-<a href="https://github.com/AKCodez/make-your-own-jarvis"><img src="https://cdn.jsdelivr.net/gh/AKCodez/AKCodez@8ce6bce51e1c7128fc80304467eb86386cf1ee2e/exit-7.svg" width="400" alt="Exit 7: Talk to JARVIS. make-your-own-jarvis, 23 stars"></a>
-<a href="https://github.com/AKCodez/xray-vision-touchdesigner"><img src="https://cdn.jsdelivr.net/gh/AKCodez/AKCodez@8ce6bce51e1c7128fc80304467eb86386cf1ee2e/exit-8.svg" width="400" alt="Exit 8: X-ray your own hands. xray-vision-touchdesigner, 15 stars"></a>
+<a href="https://github.com/AKCodez/hackingtool-plugin"><img src="https://cdn.jsdelivr.net/gh/AKCodez/AKCodez@734efb19769a236f50b054ad1651034c6c671573/exit-1.svg" width="400" alt="Exit 1: Hack your own stuff. hackingtool-plugin, 1,214 stars"></a>
+<a href="https://github.com/AKCodez/higgsfield-claude-skills"><img src="https://cdn.jsdelivr.net/gh/AKCodez/AKCodez@734efb19769a236f50b054ad1651034c6c671573/exit-2.svg" width="400" alt="Exit 2: Make AI video ads. higgsfield-claude-skills, 554 stars"></a>
+<a href="https://github.com/AKCodez/identity-eraser"><img src="https://cdn.jsdelivr.net/gh/AKCodez/AKCodez@734efb19769a236f50b054ad1651034c6c671573/exit-3.svg" width="400" alt="Exit 3: Get off people-search sites. identity-eraser, 144 stars"></a>
+<a href="https://github.com/AKCodez/seo-god"><img src="https://cdn.jsdelivr.net/gh/AKCodez/AKCodez@734efb19769a236f50b054ad1651034c6c671573/exit-4.svg" width="400" alt="Exit 4: Let Claude run your SEO. seo-god, 141 stars"></a>
+<a href="https://github.com/AKCodez/promo-video-skill"><img src="https://cdn.jsdelivr.net/gh/AKCodez/AKCodez@734efb19769a236f50b054ad1651034c6c671573/exit-5.svg" width="400" alt="Exit 5: Turn a repo into a promo. promo-video-skill, 93 stars"></a>
+<a href="https://github.com/AKCodez/claude-code-secrets"><img src="https://cdn.jsdelivr.net/gh/AKCodez/AKCodez@734efb19769a236f50b054ad1651034c6c671573/exit-6.svg" width="400" alt="Exit 6: Read Claude Code's secrets. claude-code-secrets, 75 stars"></a>
+<a href="https://github.com/AKCodez/make-your-own-jarvis"><img src="https://cdn.jsdelivr.net/gh/AKCodez/AKCodez@734efb19769a236f50b054ad1651034c6c671573/exit-7.svg" width="400" alt="Exit 7: Talk to JARVIS. make-your-own-jarvis, 23 stars"></a>
+<a href="https://github.com/AKCodez/xray-vision-touchdesigner"><img src="https://cdn.jsdelivr.net/gh/AKCodez/AKCodez@734efb19769a236f50b054ad1651034c6c671573/exit-8.svg" width="400" alt="Exit 8: X-ray your own hands. xray-vision-touchdesigner, 16 stars"></a>
 </p>
 
 ## The next exit is my site
 
 <p align="center">
-<a href="https://ariacodez.ai?utm_source=github&amp;utm_medium=readme"><img src="https://cdn.jsdelivr.net/gh/AKCodez/AKCodez@8ce6bce51e1c7128fc80304467eb86386cf1ee2e/site.svg" width="100%" alt="ariacodez.ai, 220 free guides, next exit"></a>
+<a href="https://ariacodez.ai?utm_source=github&amp;utm_medium=readme"><img src="https://cdn.jsdelivr.net/gh/AKCodez/AKCodez@734efb19769a236f50b054ad1651034c6c671573/site.svg" width="100%" alt="ariacodez.ai, 223 free guides, next exit"></a>
 </p>
 
 These are the newest guides, and this list updates itself too:
 
+- [Stop Uploading PDFs to Claude. Do This Instead](https://ariacodez.ai/resources/stop-uploading-pdfs-to-claude?utm_source=github&utm_medium=readme)
+- [Set Any Song as Your iPhone Ringtone for Free (Every Step Written Out)](https://ariacodez.ai/resources/any-song-iphone-ringtone?utm_source=github&utm_medium=readme)
+- [The 3 Things to Give Claude Before You Make a Game](https://ariacodez.ai/resources/claude-game-skills?utm_source=github&utm_medium=readme)
 - [Find Hidden Cameras in Your Hotel or Airbnb: Scan the Wi-Fi With Claude](https://ariacodez.ai/resources/find-hidden-cameras-hotel-airbnb?utm_source=github&utm_medium=readme)
 - [Delete Android Bloatware: Remove the Apps Your Phone Won't Let You Delete (Free, No Root)](https://ariacodez.ai/resources/delete-android-bloatware?utm_source=github&utm_medium=readme)
-- [Turn Telegram Into a Drive on Your Windows PC (Full Setup, Free)](https://ariacodez.ai/resources/telegram-drive-on-windows?utm_source=github&utm_medium=readme)
-- [AI-Proof Your Family: The Full Security Guide (Grandma, Uncle and Expert Tier)](https://ariacodez.ai/resources/ai-proof-your-family?utm_source=github&utm_medium=readme)
-- [WinRust Setup Guide: The Windows Taskbar and File Explorer, Rebuilt in Rust](https://ariacodez.ai/resources/winrust-windows-taskbar-file-explorer?utm_source=github&utm_medium=readme)
 
 I also build custom AI for a small handful of businesses at a time. [Apply here](https://ariacodez.ai/ai-solutions?utm_source=github&utm_medium=readme). Or get [one email a week](https://ariacodez.ai/newsletter?utm_source=github&utm_medium=readme) with the tools I actually use. That one's free.
 
