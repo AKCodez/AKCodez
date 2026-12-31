@@ -2,8 +2,8 @@
  "username": "AKCodez",
  "sign": "ARIACODEZ",
  "site": "ariacodez.ai",
- "generated": "2026-12-30",
- "total": 10719,
+ "generated": "2026-12-31",
+ "total": 10743,
  "best": {
   "date": "2026-12-25",
   "weekday": 5,
@@ -11,8 +11,23 @@
   "count": 1077
  },
  "stars": 37,
- "guideCount": 223,
+ "guideCount": 226,
  "guides": [
+  {
+   "title": "Where Forgotten Safe Deposit Boxes End Up: The Full Guide (With Both Claude Prompts)",
+   "url": "https://ariacodez.ai/resources/forgotten-safe-deposit-boxes",
+   "date": "2026-12-29T18:34:20.000Z"
+  },
+  {
+   "title": "How Police Auctions Work: The Full Guide (With Every Link)",
+   "url": "https://ariacodez.ai/resources/police-auctions-guide",
+   "date": "2026-12-29T16:33:07.000Z"
+  },
+  {
+   "title": "Where Airlines Sell Lost Luggage: The Full Guide (With Both Claude Prompts)",
+   "url": "https://ariacodez.ai/resources/where-airlines-sell-lost-luggage",
+   "date": "2026-12-29T16:25:36.000Z"
+  },
   {
    "title": "Stop Uploading PDFs to Claude. Do This Instead",
    "url": "https://ariacodez.ai/resources/stop-uploading-pdfs-to-claude",
@@ -22,21 +37,6 @@
    "title": "Set Any Song as Your iPhone Ringtone for Free (Every Step Written Out)",
    "url": "https://ariacodez.ai/resources/any-song-iphone-ringtone",
    "date": "2026-12-28T21:50:06.000Z"
-  },
-  {
-   "title": "The 3 Things to Give Claude Before You Make a Game",
-   "url": "https://ariacodez.ai/resources/claude-game-skills",
-   "date": "2026-12-28T20:05:15.000Z"
-  },
-  {
-   "title": "Find Hidden Cameras in Your Hotel or Airbnb: Scan the Wi-Fi With Claude",
-   "url": "https://ariacodez.ai/resources/find-hidden-cameras-hotel-airbnb",
-   "date": "2026-12-27T23:35:17.000Z"
-  },
-  {
-   "title": "Delete Android Bloatware: Remove the Apps Your Phone Won't Let You Delete (Free, No Root)",
-   "url": "https://ariacodez.ai/resources/delete-android-bloatware",
-   "date": "2026-12-27T22:42:15.000Z"
   }
  ],
  "exits": [
@@ -52,28 +52,28 @@
    "sign": "Make AI video ads",
    "sub": "19 Claude Code skills",
    "url": "https://github.com/AKCodez/higgsfield-claude-skills",
-   "stars": 554
+   "stars": 555
   },
   {
    "repo": "identity-eraser",
    "sign": "Get off people-search sites",
    "sub": "Opt-outs in your own browser",
    "url": "https://github.com/AKCodez/identity-eraser",
-   "stars": 144
+   "stars": 146
   },
   {
    "repo": "seo-god",
    "sign": "Let Claude run your SEO",
    "sub": "It goes again every morning",
    "url": "https://github.com/AKCodez/seo-god",
-   "stars": 141
+   "stars": 142
   },
   {
    "repo": "promo-video-skill",
    "sign": "Turn a repo into a promo",
    "sub": "Landscape, portrait, voiceover",
    "url": "https://github.com/AKCodez/promo-video-skill",
-   "stars": 93
+   "stars": 94
   },
   {
    "repo": "claude-code-secrets",
@@ -2298,13 +2298,19 @@
    "date": "2026-12-29",
    "weekday": 2,
    "week": 52,
-   "count": 38
+   "count": 39
   },
   {
    "date": "2026-12-30",
    "weekday": 3,
    "week": 52,
-   "count": 7
+   "count": 25
+  },
+  {
+   "date": "2026-12-31",
+   "weekday": 4,
+   "week": 52,
+   "count": 5
   }
  ]
 }
