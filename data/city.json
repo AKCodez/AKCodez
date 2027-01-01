@@ -2,8 +2,8 @@
  "username": "AKCodez",
  "sign": "ARIACODEZ",
  "site": "ariacodez.ai",
- "generated": "2026-12-31",
- "total": 10743,
+ "generated": "2027-01-01",
+ "total": 10761,
  "best": {
   "date": "2026-12-25",
   "weekday": 5,
@@ -11,8 +11,18 @@
   "count": 1077
  },
  "stars": 37,
- "guideCount": 226,
+ "guideCount": 228,
  "guides": [
+  {
+   "title": "How to Run MAGI-2, China's Open Source AI Video Model (Free Weights + GPUs Inside Claude)",
+   "url": "https://ariacodez.ai/resources/magi-2-open-weights",
+   "date": "2026-12-31T01:16:04.000Z"
+  },
+  {
+   "title": "We Are Cooked: Every AI Stat From the Video, With the Source",
+   "url": "https://ariacodez.ai/resources/ai-stats-2027",
+   "date": "2026-12-30T15:45:13.000Z"
+  },
   {
    "title": "Where Forgotten Safe Deposit Boxes End Up: The Full Guide (With Both Claude Prompts)",
    "url": "https://ariacodez.ai/resources/forgotten-safe-deposit-boxes",
@@ -27,16 +37,6 @@
    "title": "Where Airlines Sell Lost Luggage: The Full Guide (With Both Claude Prompts)",
    "url": "https://ariacodez.ai/resources/where-airlines-sell-lost-luggage",
    "date": "2026-12-29T16:25:36.000Z"
-  },
-  {
-   "title": "Stop Uploading PDFs to Claude. Do This Instead",
-   "url": "https://ariacodez.ai/resources/stop-uploading-pdfs-to-claude",
-   "date": "2026-12-28T23:54:46.000Z"
-  },
-  {
-   "title": "Set Any Song as Your iPhone Ringtone for Free (Every Step Written Out)",
-   "url": "https://ariacodez.ai/resources/any-song-iphone-ringtone",
-   "date": "2026-12-28T21:50:06.000Z"
   }
  ],
  "exits": [
@@ -45,14 +45,14 @@
    "sign": "Hack your own stuff",
    "sub": "183 security tools, run by Claude",
    "url": "https://github.com/AKCodez/hackingtool-plugin",
-   "stars": 1214
+   "stars": 1216
   },
   {
    "repo": "higgsfield-claude-skills",
    "sign": "Make AI video ads",
    "sub": "19 Claude Code skills",
    "url": "https://github.com/AKCodez/higgsfield-claude-skills",
-   "stars": 555
+   "stars": 557
   },
   {
    "repo": "identity-eraser",
@@ -73,7 +73,7 @@
    "sign": "Turn a repo into a promo",
    "sub": "Landscape, portrait, voiceover",
    "url": "https://github.com/AKCodez/promo-video-skill",
-   "stars": 94
+   "stars": 95
   },
   {
    "repo": "claude-code-secrets",
@@ -2310,7 +2310,13 @@
    "date": "2026-12-31",
    "weekday": 4,
    "week": 52,
-   "count": 5
+   "count": 20
+  },
+  {
+   "date": "2027-01-01",
+   "weekday": 5,
+   "week": 52,
+   "count": 3
   }
  ]
 }
